@@ -1,0 +1,752 @@
+/* --- Variables & Reset --- */
+:root {
+    --black: #050505;
+    --white: #FFFFFF;
+    --grey: #121212;
+    --gold: #C6A75E;
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--black);
+    color: var(--white);
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 3D Glow Background Effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80vw;
+    height: 80vw;
+    background: radial-gradient(circle, rgba(198, 167, 94, 0.08) 0%, rgba(0,0,0,0) 70%);
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* --- Global Typography --- */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s ease;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- Right Side Global Navigation --- */
+.right-nav {
+    position: fixed;
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.right-nav-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+}
+
+/* The vertical connecting line */
+.right-nav-list::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1px;
+    background-color: rgba(0,0,0,0.1);
+    transform: translateX(-50%);
+    z-index: -1;
+}
+
+.nav-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    color: transparent;
+    font-size: 0;
+}
+
+.nav-dot.active {
+    width: 40px;
+    height: 40px;
+    background-color: var(--gold);
+    color: var(--white);
+    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(198, 167, 94, 0.4);
+}
+
+.nav-dot:hover {
+    transform: scale(1.2);
+}
+
+/* --- Global Left Sidebar (Sections 2-6) --- */
+.left-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 25%;
+    height: 100vh;
+    background-color: rgba(5, 5, 5, 0.95);
+    border-right: 1px solid rgba(198, 167, 94, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 900;
+    transition: transform 0.5s ease-in-out;
+    backdrop-filter: blur(10px);
+    /* Hidden by default on Hero, handled by JS */
+    transform: translateX(-100%);
+}
+
+.left-sidebar.visible {
+    transform: translateX(0);
+}
+
+.sidebar-profile img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 20px rgba(198, 167, 94, 0.2);
+    object-fit: cover;
+    margin-bottom: 3rem;
+}
+
+.sidebar-menu {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.sidebar-menu a {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #ccc;
+    letter-spacing: 1px;
+}
+
+.sidebar-menu a:hover, .sidebar-menu a.active-link {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* --- Hero Section Background Video Setup --- */
+.hero-section {
+    position: relative;
+    height: 100vh; /* Takes up the full height of the screen */
+    display: flex;
+    align-items: center; /* Centers the text vertically */
+    justify-content: center; /* Centers the text horizontally */
+    overflow: hidden; /* Prevents the video from spilling over the edges */
+    text-align: center;
+}
+
+.bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* This makes sure the video zooms to fill the screen without squishing */
+    z-index: -2; /* Pushes the video to the very back */
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(17, 17, 17, 0.7); /* Uses your primary black color with 70% opacity */
+    z-index: -1; /* Sits directly on top of the video to darken it */
+}
+
+.hero-text-content {
+    position: relative;
+    z-index: 1; /* Pulls your text to the front so it doesn't get hidden */
+    width: 100%;
+    padding: 0 20px;
+}
+
+/* Styling for new hero text elements */
+.small-top-text {
+    color: var(--gold);
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.hero-section h1 {
+    font-size: 4rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+    text-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+.subtitle-pill {
+    display: inline-block;
+    background-color: var(--gold);
+    color: var(--black);
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+}
+
+.btn {
+    padding: 0.8rem 2.5rem;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    border: none;
+    display: inline-block;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--gold);
+    color: var(--black);
+}
+
+.btn-primary:hover {
+    background-color: var(--white);
+    color: var(--black);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+/* --- Main Content Wrapper --- */
+.main-content-wrapper {
+    margin-left: 0; /* removed sidebar spacing */
+    width: 100%;
+    padding: 0 5%; /* add side padding for readability */
+    position: relative;
+    background-color: transparent;
+}
+
+.content-section {
+    padding: 6rem 4rem 6rem 4rem;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.bg-grey {
+    background-color: rgba(255, 255, 255, 0.02);
+}
+
+/* Section Headers */
+.section-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 3rem;
+}
+
+.header-line {
+    width: 50px;
+    height: 2px;
+    background-color: var(--gold);
+    margin-right: 1rem;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    letter-spacing: 1px;
+}
+
+/* --- About Section --- */
+.about-intro {
+    font-size: 1.1rem;
+    max-width: 700px;
+    margin-bottom: 3rem;
+    color: #bbb;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.service-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.service-item i {
+    font-size: 1.5rem;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    padding: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(198, 167, 94, 0.2);
+}
+
+.stats-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.stat-circle {
+    background-color: rgba(20, 20, 20, 0.6);
+    color: var(--white);
+    border-radius: 50%;
+    width: 140px;
+    height: 140px;
+    border: 1px solid rgba(198, 167, 94, 0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.stat-num {
+    color: var(--gold);
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-family: var(--font-heading);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* --- Resume Section --- */
+.resume-container {
+    display: flex;
+    gap: 4rem;
+}
+
+.timeline-group {
+    flex: 1;
+}
+
+.timeline-group h3 {
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+}
+
+.timeline-horizontal {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+}
+
+.timeline-horizontal::before {
+    content: '';
+    position: absolute;
+    top: 25px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #333;
+    z-index: 0;
+}
+
+.timeline-item {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    flex: 1;
+}
+
+.timeline-item .year {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-item .dot {
+    width: 12px;
+    height: 12px;
+    background-color: var(--gold);
+    border-radius: 50%;
+    margin: 0 auto 0.5rem auto;
+    border: 2px solid var(--black);
+    box-shadow: 0 0 10px var(--gold);
+}
+
+.timeline-item .role {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.timeline-item .desc {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* --- Multi-Section Video Wrapper --- */
+.multi-section-wrapper {
+    position: relative;
+    /* This ensures the wrapper is tall enough to cover both sections */
+    width: 100%;
+    overflow: hidden;
+}
+
+/* Make sections inside transparent so the video shows through */
+.transparent-section {
+    background-color: transparent !important;
+    position: relative;
+    z-index: 2; /* Ensures content sits on top of overlay */
+    padding: 100px 5%; /* Keep your spacing */
+}
+
+/* --- FIX THE VIDEO CROP (The Head Cut-Off Fix) --- */
+#tall-video {
+    /* We already have .bg-video properties (absolute, width 100%, height 100%) */
+    /* This is the magic line that shifts the focus to the top of the video */
+    object-position: top center; 
+}
+
+/* Reuse existing overlay settings, ensure z-index is correct */
+.resume-video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(17, 17, 17, 0.85); /* Dark overlay */
+    z-index: 1; /* Sit between video and content */
+}
+
+/* --- Portfolio Section --- */
+.portfolio-filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.filter-btn {
+    background: rgba(255,255,255,0.05);
+    border: none;
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    transition: 0.3s;
+    color: #ccc;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background-color: var(--gold);
+    color: var(--white);
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.portfolio-item {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    cursor: pointer;
+}
+
+.portfolio-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.1);
+}
+
+.portfolio-item .overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    color: var(--white);
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.portfolio-item:hover .overlay {
+    opacity: 1;
+}
+
+/* --- Testimonials --- */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.testimonial-card {
+    background-color: rgba(20, 20, 20, 0.6);
+    padding: 2rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.05);
+    backdrop-filter: blur(5px);
+    text-align: center;
+}
+
+.testimonial-card img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+.stars {
+    color: var(--gold);
+    margin: 0.5rem 0;
+}
+
+.testimonial-card p {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+/* --- Contact --- */
+.contact-content {
+    text-align: center;
+}
+
+.contact-icons {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin: 3rem 0;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.icon-circle {
+    width: 80px;
+    height: 80px;
+    background-color: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.contact-footer {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin-top: 2rem;
+}
+
+/* --- Mobile Navigation --- */
+.mobile-nav-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2000;
+    background-color: var(--gold);
+    color: var(--black);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: none; /* Hidden on desktop */
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(198, 167, 94, 0.5);
+}
+
+.mobile-nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(5, 5, 5, 0.98);
+    z-index: 1999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: translateX(100%);
+    transition: transform 0.4s ease-in-out;
+    backdrop-filter: blur(10px);
+}
+
+.mobile-nav-overlay.active {
+    transform: translateX(0);
+}
+
+.mobile-nav-close {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    font-size: 2rem;
+    color: var(--gold);
+    cursor: pointer;
+}
+
+.mobile-nav-list {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.mobile-nav-list a {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white);
+}
+
+.mobile-nav-list a:hover {
+    color: var(--gold);
+}
+
+/* --- Responsive --- */
+@media (max-width: 1024px) {
+    .left-sidebar {
+        display: none; /* Hide sidebar on tablet/mobile */
+    }
+    
+    .main-content-wrapper {
+        margin-left: 0;
+        width: 100%;
+    }
+    
+    .hero-split.left {
+        width: 100%;
+        padding: 2rem;
+        justify-content: center;
+        text-align: center;
+    }
+    
+    .hero-split.right {
+        display: none; /* Hide image on smaller screens or stack it */
+    }
+    
+    .hero-title {
+        font-size: 3rem;
+    }
+    
+    .right-nav {
+        display: none; /* Hide dot nav on mobile */
+    }
+    
+    .mobile-nav-toggle {
+        display: flex; /* Show hamburger on tablet/mobile */
+    }
+    
+    .content-section {
+        padding: 4rem 2rem;
+    }
+    
+    .about-grid, .resume-container, .contact-icons {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+        gap: 2rem;
+    }
+    
+    .stats-column {
+        justify-items: center;
+    }
+    
+    .stats-column {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .content-section {
+        padding: 4rem 1.5rem;
+    }
+    
+    .stats-column {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- Stars Animation --- */
+.star {
+    position: fixed;
+    background-color: var(--white);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+    box-shadow: 0 0 6px rgba(198, 167, 94, 0.8);
+}
+
+@keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+    100% { opacity: 0.2; transform: scale(0.8); }
+}
